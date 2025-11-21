@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Planetario de Joss 🌙</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Bienvenida -->
+  <div class="welcome" id="welcome">
+    <h1>Bienvenida, Joss ✨</h1>
+    <p>Este pequeño planetario está hecho para ti. Toca un planeta para ver su mensaje.</p>
+    <button id="enterBtn">Entrar al cielo 🌙</button>
+  </div>
+
+  <!-- Sky -->
+  <div id="sky" class="sky" aria-hidden="true">
+    <!-- capa de estrellas (fondo) -->
+    <div class="stars-layer" aria-hidden="true"></div>
+
+    <!-- capa de shooting stars (se generan con JS y están detrás de los planetas) -->
+    <div id="shooting-container" class="shooting-container" aria-hidden="true"></div>
+
+    <!-- Planetas (con nombres y click) -->
+    <div class="planet-item" id="jupiter" onclick="openMsg('m-jupiter')" role="button" tabindex="0" aria-label="Júpiter">
+      <div class="planet jupiter"></div>
+      <div class="label">Júpiter</div>
+    </div>
+
+    <div class="planet-item" id="saturn" onclick="openMsg('m-saturn')" role="button" tabindex="0" aria-label="Saturno">
+      <div class="planet saturn">
+        <div class="ring"></div>
+      </div>
+      <div class="label">Saturno</div>
+    </div>
+
+    <div class="planet-item" id="venus" onclick="openMsg('m-venus')" role="button" tabindex="0" aria-label="Venus">
+      <div class="planet venus"></div>
+      <div class="label">Venus</div>
+    </div>
+
+    <div class="planet-item" id="mercury" onclick="openMsg('m-mercury')" role="button" tabindex="0" aria-label="Mercurio">
+      <div class="planet mercury"></div>
+      <div class="label">Mercurio</div>
+    </div>
+
+    <!-- Mensajes modal -->
+    <div class="message-box" id="m-jupiter">
+      <h2>Júpiter 🌪️</h2>
+      <p>Gigante y cálido—igual que tu risa que llena el espacio.</p>
+      <button onclick="closeMsg('m-jupiter')">Cerrar</button>
+    </div>
+
+    <div class="message-box" id="m-saturn">
+      <h2>Saturno 🪐</h2>
+      <p>Con anillos que giran como los recuerdos bonitos que compartimos.</p>
+      <button onclick="closeMsg('m-saturn')">Cerrar</button>
+    </div>
+
+    <div class="message-box" id="m-venus">
+      <h2>Venus 🌕</h2>
+      <p>Brillando con suavidad — como tu presencia.</p>
+      <button onclick="closeMsg('m-venus')">Cerrar</button>
+    </div>
+
+    <div class="message-box" id="m-mercury">
+      <h2>Mercurio 🌑</h2>
+      <p>Pequeño pero intenso — como ciertas sonrisas tuyas.</p>
+      <button onclick="closeMsg('m-mercury')">Cerrar</button>
+    </div>
+  </div>
+
+  <script>
+    // ---- controles de entrada ----
+    const welcome = document.getElementById('welcome');
+    const sky = document.getElementById('sky');
+    const enterBtn = document.getElementById('enterBtn');
+
+    enterBtn.addEventListener('click', () => {
+      welcome.style.display = 'none';
+      sky.style.display = 'block';
+      sky.setAttribute('aria-hidden', 'false');
+      startShootingStars(); // arrancamos las shooting stars al entrar
+    });
+
+    // ---- mensajes ----
+    function openMsg(id) {
+      document.getElementById(id).classList.add('show');
+    }
+    function closeMsg(id) {
+      document.getElementById(id).classList.remove('show');
+    }
+
+    // ---- keyboard accessibility (Enter to open) ----
+    document.querySelectorAll('.planet-item').forEach(el => {
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          el.click();
+        }
+      });
+    });
+
+    // ---- SHOOTING STARS GENERATOR ----
+    const shootingContainer = document.getElementById('shooting-container');
+
+    function createShootingStar() {
+      const star = document.createElement('div');
+      star.className = 'shooting-star';
+      // posición inicial aleatoria horizontal, inicio arriba (fuera)
+      const startLeft = Math.random() * 100; // vw percent
+      const duration = 1200 + Math.random() * 1500; // ms
+      const delay = Math.random() * 2000;
+
+      star.style.left = startLeft + 'vw';
+      star.style.top = (5 + Math.random() * 40) + 'vh';
+      star.style.animationDuration = duration + 'ms';
+      star.style.animationDelay = delay + 'ms';
+
+      shootingContainer.appendChild(star);
+
+      // eliminar tras la animación para evitar acumular
+      setTimeout(() => {
+        star.remove();
+      }, duration + delay + 200);
+    }
+
+    // crea varias de forma intermitente
+    let shootingInterval = null;
+    function startShootingStars() {
+      // crear inmediatamente unas cuantas
+      for (let i = 0; i < 3; i++) {
+        setTimeout(createShootingStar, i * 400);
+      }
+      // luego cada 2-3 segundos crear una
+      if (!shootingInterval) {
+        shootingInterval = setInterval(() => {
+          // a veces 0, 1 o 2 estrellas
+          const count = Math.random() < 0.6 ? 1 : 2;
+          for (let i = 0; i < count; i++) createShootingStar();
+        }, 1800 + Math.random() * 1200);
+      }
+    }
+
+    // opcional: detener si se sale/recarga (liberar interval)
+    window.addEventListener('beforeunload', () => {
+      if (shootingInterval) clearInterval(shootingInterval);
+    });
+  </script>
+</body>
+</html>

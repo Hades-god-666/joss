@@ -1,0 +1,255 @@
+/* reset y tipografía */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html,body { height: 100%; }
+body {
+  font-family: "Poppins", sans-serif;
+  background: #060217;
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* bienvenida */
+.welcome {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  text-align: center;
+  background: radial-gradient(circle at top, #3d1fa3 0%, #0a032a 60%, #040019 100%);
+  z-index: 9999;
+}
+.welcome h1 { font-size: 2.2rem; letter-spacing: 0.4px; }
+.welcome p { color: rgba(255,255,255,0.9); max-width: 520px; }
+.welcome button {
+  margin-top: 8px;
+  background: #fff;
+  color: #3d1fa3;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .18s ease;
+}
+.welcome button:active { transform: scale(.98); }
+
+/* SKY general */
+.sky {
+  display: none; /* se activa al entrar */
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 80%, #1b0a4d 0%, #08001a 50%, #030013 100%);
+}
+
+/* capa de estrellas: usamos un background con muchos puntos y varias capas */
+.stars-layer {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.9) 50%, transparent 51%),
+    radial-gradient(1px 1px at 20% 40%, rgba(255,255,255,0.8) 50%, transparent 51%),
+    radial-gradient(0.8px 0.8px at 40% 10%, rgba(255,255,255,0.6) 50%, transparent 51%),
+    radial-gradient(1px 1px at 70% 80%, rgba(255,255,255,0.7) 50%, transparent 51%),
+    radial-gradient(0.9px 0.9px at 85% 30%, rgba(255,255,255,0.6) 50%, transparent 51%);
+  background-repeat: repeat;
+  background-size: 300px 300px;
+  opacity: 0.95;
+  z-index: 1;
+  filter: drop-shadow(0 0 2px rgba(255,255,255,0.05));
+}
+
+/* shooting stars container (detrás de los planetas pero sobre el fondo) */
+.shooting-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* estilo de una shooting star */
+.shooting-star {
+  position: absolute;
+  width: 2px;
+  height: 80px;
+  background: linear-gradient( to bottom, rgba(255,255,255,0.9), rgba(255,255,255,0.0) );
+  transform: rotate(25deg) translateX(0);
+  opacity: 0;
+  filter: blur(1px);
+  animation-name: shoot;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+/* animación: aparece, se mueve diagonalmente hacia la izquierda/abajo y desaparece */
+@keyframes shoot {
+  0% { opacity: 0; transform: translateX(0) translateY(0) rotate(25deg) scaleY(0.2); }
+  10% { opacity: 1; scaleY:(1); }
+  70% { opacity: 1; transform: translateX(-60vw) translateY(30vh) rotate(25deg); }
+  100% { opacity: 0; transform: translateX(-80vw) translateY(40vh) rotate(25deg); }
+}
+
+/* PLANET ITEMS: contenedor que incluye la etiqueta y planeta */
+.planet-item {
+  position: absolute;
+  z-index: 5; /* sobre shooting stars */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transform: translate(-50%,-50%);
+  user-select: none;
+}
+
+/* etiquetas de nombre */
+.label {
+  font-weight: 600;
+  background: rgba(255,255,255,0.06);
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  color: #fff;
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+/* estilo base planeta */
+.planet {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.6), 0 0 28px rgba(100,70,180,0.12);
+  display: block;
+}
+
+/* posiciones (ajusta para verse bonito en móvil/desktop) */
+#jupiter { left: 18%; top: 25%; }
+#saturn  { left: 82%; top: 20%; }
+#venus   { left: 28%; top: 72%; }
+#mercury { left: 72%; top: 68%; }
+
+/* Colores y detalles reales aproximados */
+
+/* JÚPITER: bandas suaves */
+.planet.jupiter {
+  background: linear-gradient(180deg,
+    #d9b48f 0%,
+    #c78f66 15%,
+    #a86c4a 30%,
+    #e2b98f 50%,
+    #c78f66 70%,
+    #8b4f3a 100%);
+  background-size: 100% 300%;
+  animation: bands 6s linear infinite;
+  border: 1px solid rgba(0,0,0,0.25);
+}
+
+/* animación muy suave de bandas */
+@keyframes bands {
+  0% { background-position-y: 0%; }
+  100% { background-position-y: 100%; }
+}
+
+/* SATURNO: color pálido + anillo */
+.planet.saturn {
+  background: radial-gradient(circle at 30% 30%, #f7e7c7 5%, #edd8a9 30%, #e2c58a 60%, #c9a86f 100%);
+  border: 1px solid rgba(0,0,0,0.12);
+  position: relative;
+}
+
+/* anillo de saturno (pseudo-elemento interno para buen control) */
+.planet.saturn .ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-40%) rotate(-20deg);
+  width: 220%;
+  height: 54%;
+  border-radius: 50%;
+  background: linear-gradient(90deg, rgba(230,220,190,0.95) 0%, rgba(200,180,140,0.6) 50%, rgba(240,230,200,0.6) 100%);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25), 0 0 18px rgba(255,240,200,0.06);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* VENUS: suave y brillante */
+.planet.venus {
+  background: radial-gradient(circle at 40% 30%, #fff7d9 0%, #f5e8b4 30%, #e8d69a 65%, #d8c17a 100%);
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 8px 30px rgba(210,180,120,0.12);
+}
+
+/* MERCURIO: gris oscuro, textura sutil */
+.planet.mercury {
+  background: radial-gradient(circle at 35% 35%, #bdbdbd 0%, #9f9f9f 40%, #7e7e7e 100%);
+  border: 1px solid rgba(0,0,0,0.16);
+  box-shadow: 0 6px 22px rgba(0,0,0,0.45);
+}
+
+/* Mensaje modal */
+.message-box {
+  position: fixed;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%) scale(0);
+  width: 86%;
+  max-width: 380px;
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  border-radius: 16px;
+  padding: 18px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.04);
+  z-index: 9999;
+  transition: transform .22s cubic-bezier(.2,.9,.3,1), opacity .22s;
+  opacity: 0;
+}
+.message-box.show {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+.message-box h2 { margin-bottom: 8px; }
+.message-box button {
+  margin-top: 12px;
+  background: #fff;
+  color: #3d1fa3;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Hover y toque */
+.planet-item:active .planet { transform: scale(.98); }
+.planet-item:focus { outline: none; transform: translate(-50%,-50%) scale(1.02); }
+
+/* Responsive adjustments */
+@media (max-width: 700px) {
+  .planet { width: 100px; height: 100px; }
+  .label { font-size: 0.85rem; padding: 6px 8px; }
+  #jupiter { left: 20%; top: 24%; }
+  #saturn  { left: 78%; top: 18%; }
+  #venus   { left: 30%; top: 72%; }
+  #mercury { left: 70%; top: 66%; }
+}
+
+@media (max-width: 420px) {
+  .planet { width: 84px; height: 84px; }
+  .label { font-size: 0.8rem; padding: 5px 7px; }
+  .welcome h1 { font-size: 1.6rem; }
+  .welcome p { font-size: 0.95rem; }
+}
+
+/* pequeños toques: pulso en labels */
+.label { transition: transform .18s ease; }
+.planet-item:hover .label { transform: translateY(-6px); }
